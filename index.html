@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>To-DO List</title>
+   <style>
+       /* Styles the main container of the to-do list */
+       .todo-container {
+           width: 300px;
+           margin: 50px auto;
+           padding: 20px;
+           border: 1px solid #ccc;
+           border-radius: 5px;
+       }
+       /* Removes default list styling for the to-do list */
+       .todo-list {
+           list-style-type: none;
+           padding: 0;
+       }
+       /* Styles each list item in the to-do list */
+       li {
+           margin: 10px 0;
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+       }
+       /* Adds spacing for buttons in list items */
+       button {
+           margin-left: 10px;
+       }
+   </style>
+</head>
+<body>
+   <div class="todo-container">
+       <h1>To-Do List</h1>
+
+
+       <!-- Input field to add new task-->
+       <input type="text" id="taskInput" placeholder="Add a new task">
+      
+       <button class="add-btn" onclick="addTask()"> Add Task</button>
+
+
+       <ul class="todo-list" id="todoList"></ul>
+   </div>
+   <script>
+        const userInput = document.getElementById("taskInput");
+        const subjectList = document.getElementById("todoList");
+        var listItemCount; //to keep track of the number of items and buttons
+       
+
+        function addTask(){
+            let newListItem = userInput.value;
+            listItemCount = 0;
+
+            //Edit Button
+            const editButton = document.createElement("button");
+            editButton.textContent = "Edit";
+            let editButtonId = `editButton${listItemCount}`;
+            editButton.setAttribute("id", editButtonId)
+            editButton.setAttribute("onclick", `editTask(${listItemCount})`);
+
+            //Delete Button
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            let deleteButtonId = `deleteButton${listItemCount}`;
+            deleteButton.setAttribute("id", deleteButtonId);
+            deleteButton.setAttribute("onclick", `deleteTask(${listItemCount})`);
+
+            //Add input and everything else on the screen
+            let newListLine = document.createElement("li");
+            let spanContent = document.createElement("span");
+
+            spanContent.textContent = newListItem;
+            let spanId = `span${listItemCount}`;
+            spanContent.setAttribute("id", spanId);
+
+            let listId = `list${listItemCount}`;
+            newListLine.setAttribute("id", listId);
+            newListLine.append(spanContent, editButton, deleteButton);
+            
+            listItemCount++;
+
+            //adding the list line to the visible list
+            subjectList.appendChild(newListLine);
+
+            userInput.value = "";
+            
+        }
+
+        function editTask(count){
+            let spanId = `span${count}`;
+            let spantoEdit = document.getElementById(spanId);
+
+            //ask user for new input
+            let newTask = prompt("Edit your task:", spantoEdit.textContent);
+
+            if (newTask){
+                spantoEdit.textContent = newTask;
+            }
+
+        }
+
+        function deleteTask(count){
+            let listId = `list${count}`;
+            let listToRemove = document.getElementById(listId);
+
+            //Remove list
+            subjectList.removeChild(listToRemove);
+
+        }
+
+
+      
+   </script>
+</body>
